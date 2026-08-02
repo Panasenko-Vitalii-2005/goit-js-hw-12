@@ -1,14 +1,15 @@
-import SimpleLightbox from 'simplelightbox';
-import 'simplelightbox/dist/simple-lightbox.min.css';
+import SimpleLightbox from "simplelightbox";
+import "simplelightbox/dist/simple-lightbox.min.css";
 
 // Инициализируем SimpleLightbox
-const lightbox = new SimpleLightbox('.gallery a', {
-  captionsData: 'alt',
+const lightbox = new SimpleLightbox(".gallery a", {
+  captionsData: "alt",
   captionDelay: 250,
 });
 
-const galleryContainer = document.querySelector('.gallery');
-const loader = document.querySelector('.loader');
+const galleryContainer = document.querySelector(".gallery");
+const loader = document.querySelector(".loader");
+const loadMoreBtn = document.querySelector(".load-more-btn");
 
 export function createGallery(images) {
   const markup = images
@@ -33,22 +34,30 @@ export function createGallery(images) {
           <p class="info-item"><b>Downloads</b> ${downloads}</p>
         </div>
       </li>
-    `
+    `,
     )
-    .join('');
+    .join("");
 
-  galleryContainer.insertAdjacentHTML('beforeend', markup);
+  galleryContainer.insertAdjacentHTML("beforeend", markup);
   lightbox.refresh();
 }
 
 export function clearGallery() {
-  galleryContainer.innerHTML = '';
+  galleryContainer.innerHTML = "";
 }
 
 export function showLoader() {
-  loader.classList.remove('hidden');
+  loader.classList.remove("hidden");
 }
 
 export function hideLoader() {
-  loader.classList.add('hidden');
+  loader.classList.add("hidden");
+}
+
+export function showLoadMoreButton() {
+  loadMoreBtn.classList.remove("hidden");
+}
+
+export function hideLoadMoreButton() {
+  loadMoreBtn.classList.add("hidden");
 }
